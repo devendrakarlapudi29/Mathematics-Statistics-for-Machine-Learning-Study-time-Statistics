@@ -1,0 +1,60 @@
+================================================================
+WEEK 02 PRACTICAL: STUDY-TIME STATISTICS & GRADIENT DESCENT
+================================================================
+Variance Convention: Population uses N (ddof=0); Sample uses N-1 (ddof=1).
+
+--- Baseline Daily Study Hours (N=8) ---
+Values             : [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Mean               : 2.8125
+Median             : 2.7500
+Population Var (N) : 1.5586
+Sample Var (N-1)   : 1.7812
+Population Std (N) : 1.2484
+Sample Std (N-1)   : 1.3346
+
+--- Paired Quiz Marks (N=8) ---
+Values             : [42, 48, 55, 62, 68, 74, 81, 88]
+Mean               : 64.7500
+Median             : 65.0000
+Population Var (N) : 225.1875
+Sample Var (N-1)   : 257.3571
+Population Std (N) : 15.0062
+Sample Std (N-1)   : 16.0424
+
+--- Vector Operations & Correlation ---
+Small vector dot product [2.0, 3.0, 4.0] . [5.0, 1.0, 2.0] = 21.0000
+Paired dot product (study_hours . quiz_marks)    = 1606.0000
+Pearson correlation r (study_hours, quiz_marks)  = 0.9950 (OK)
+Note: Strong positive correlation indicates linear association, NOT causation.
+
+--- Outlier Test (5.0 -> 25.0) ---
+Values             : [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 25.0]
+Mean               : 5.3125
+Median             : 2.7500
+Population Var (N) : 56.2461
+Sample Var (N-1)   : 64.2812
+Population Std (N) : 7.4997
+Sample Std (N-1)   : 8.0176
+
+--- Outlier Interpretation ---
+Mean jumped from 2.8125 to 5.3125 (+2.5000),
+Sample variance jumped from 1.7812 to 64.2812,
+while Median stayed completely unchanged at 2.7500.
+
+--- Constant Vector Test ---
+Values             : [5, 5, 5, 5, 5, 5, 5, 5]
+Mean               : 5.0000
+Median             : 5.0000
+Population Var (N) : 0.0000
+Sample Var (N-1)   : 0.0000
+Population Std (N) : 0.0000
+Sample Std (N-1)   : 0.0000
+
+--- Constant Vector Division-by-Zero Check ---
+Correlation result: None | Status: Undefined (division by zero: at least one vector has zero standard deviation).
+
+--- Gradient Descent Comparison (MSE Loss, 100 Iterations) ---
+lr = 0.01 -> steps=100, initial_loss=4417.7500, final_loss=59.7711, w=17.5818, b=12.4877
+lr = 0.1  -> steps=100, initial_loss=4417.7500, last_recorded_loss=854371551.0309 (diverged/overflowed if steps < 100)
+
+Saved plot: loss_vs_iteration.png
